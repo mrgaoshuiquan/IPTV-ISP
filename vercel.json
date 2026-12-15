@@ -1,7 +1,7 @@
 {
   "rewrites": [
     { "source": "/live2.m3u", "destination": "/api/live" },
-    { "source": "/live.m3u", "destination": "/api/live2" }
+    { "source": "/live.m3u", "destination": "/api/live2" },
     { "source": "/GuovinIPv4", "destination": "https://guovin.github.io/iptv-api/ipv4.m3u" },
     { "source": "/GuovinIPv6", "destination": "https://guovin.github.io/iptv-api/ipv6.m3u" }  
 
