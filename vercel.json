@@ -1,9 +1,9 @@
 {
   "rewrites": [
-    { "source": "/live.m3u", "destination": "https://guovin.github.io/iptv-api/ipv4.m3u" },
+    { "source": "/live.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/ipv4.m3u" },
     { "source": "/live2.m3u", "destination": "/api/live" },
     { "source": "/GuovinIPv4.m3u", "destination": "https://guovin.github.io/iptv-api/ipv4.m3u" },
-    { "source": "/GuovinIPv6.m3u", "destination": "https://guovin.github.io/iptv-api/ipv6.m3u" }  
+    { "source": "/GuovinIPv6.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/ipv6.m3u" }  
 
   ]
 }
