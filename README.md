@@ -23,14 +23,19 @@
 
 ---
 
-🌐 **访问地址(1) · CDN 加速**
+🌐 **访问地址(1) · 📞电信专线**
 ```
-https://iptv.gaoops.top/live.m3u
+https://iptv.gaoops.top/dianxin/live.m3u
 ```
 
-🌐 **访问地址(2) · CDN 加速**
+🌐 **访问地址(2) · 📶移动专线**
 ```
-https://iptv.gaoops.top/live2.m3u
+https://iptv.gaoops.top/yidong/live.m3u
+```
+
+🌐 **访问地址(2) · 🌐 三网通用**
+```
+https://iptv.gaoops.top/live.m3u
 ```
 
 ## ✨ 项目特点
