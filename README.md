@@ -167,9 +167,9 @@ echo -n "https://example.com/list.m3u" | base64 -w0
 </details>
 
 <details>
-<summary>🤔 Base64 安全吗？</summary>
+<summary>🤔 安全吗？</summary>
 
-Base64 只是编码，不是加密，它的作用是避免上游地址在代码里明文显示。请不要把它当作真正的保密手段。另外，m3u 文件里的直播源地址，拿到订阅链接的人都能看到。
+另外，m3u 文件里的直播源地址，拿到订阅链接的人都能看到。
 
 </details>
 
