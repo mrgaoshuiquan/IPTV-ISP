@@ -1,7 +1,7 @@
 {
   "rewrites": [
-    { "source":"/dianxin/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/live-proxy/main/api/Telecom.m3u" },    
-    { "source":"/yidong/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/live-proxy/main/api/CMCC.m3u" },
+    { "source":"/dianxin/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/Telecom.m3u" },    
+    { "source":"/yidong/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/CMCC.m3u" },
     { "source":"/sanwang/live.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/result.m3u" },
     { "source":"/live.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/result.m3u" }  
 
