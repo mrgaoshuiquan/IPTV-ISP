@@ -1,200 +1,258 @@
 <div align="center">
 
-# 📺 直播源订阅代理
+<img src="doc/banner.svg" alt="IPTV-ISP" width="100%">
 
-### 基于 Cloudflare Workers 的 M3U 订阅服务
+<br><br>
 
-☁️ 免服务器 · ⚡ 全球加速 · 🆓 免费部署 · 🔄 自动更新
+<a href="https://github.com/mrgaoshuiquan/IPTV-ISP/stargazers"><img src="https://img.shields.io/github/stars/mrgaoshuiquan/IPTV-ISP?style=for-the-badge&logo=github&color=ffcb47" alt="Stars"></a>
+<a href="https://github.com/mrgaoshuiquan/IPTV-ISP/forks"><img src="https://img.shields.io/github/forks/mrgaoshuiquan/IPTV-ISP?style=for-the-badge&logo=github&color=8b5cf6" alt="Forks"></a>
+<a href="https://github.com/mrgaoshuiquan/IPTV-ISP/commits/main"><img src="https://img.shields.io/github/last-commit/mrgaoshuiquan/IPTV-ISP?style=for-the-badge&color=22c55e" alt="Last commit"></a>
+<img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Workers">
+
+<h3><a href="#zh">🇨🇳 简体中文</a> ｜ <a href="#en">🇬🇧 English</a></h3>
+
+**⭐ 点个 Star 收藏，换电视、换盒子时不怕找不到**
 
 </div>
 
 ---
 
-## ✨ 项目亮点
+<a id="zh"></a>
 
-| | 特性 | 说明 |
+> [!IMPORTANT]
+> ## 📶 按自己的运营商选取线路
+> **📡 电信用户选电信　📱 移动用户选移动**，独立订阅地址，一眼就能选对。
+>
+> 🔁 遇到卡顿？同一频道常有多条播放源，在播放器里换一条即可。
+
+## 🌟 六大亮点
+
+<div align="center">
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><h3>🧭<br>运营商分线</h3><p>电信、移动、全部<br>各有独立订阅地址<br>可分别维护</p></td>
+<td width="33%" align="center" valign="top"><h3>📖<br>自带说明书页面</h3><p>打开域名就是教程<br>发给爸妈朋友<br>不用再手把手教</p></td>
+<td width="33%" align="center" valign="top"><h3>🪶<br>单文件部署</h3><p>只要一个 worker.js<br>复制、粘贴、上线<br>零服务器零数据库</p></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><h3>🔁<br>一频道多线路</h3><p>270+ 频道<br>500+ 条播放源<br>一条不通换一条</p></td>
+<td width="33%" align="center" valign="top"><h3>🔀<br>网页部署</h3><p>Cloudflare 网页上<br>点几下完成<br>不用敲命令</p></td>
+<td width="33%" align="center" valign="top"><h3>🏷️<br>订阅地址不变</h3><p>上游换了改配置<br>家里的电视<br>不用重新输网址</p></td>
+</tr>
+</table>
+
+</div>
+
+## ⚡ 直接使用（推荐）
+
+不用注册、不用部署，复制地址粘贴到播放器即可。
+
+📡 **电信**
+
+```text
+https://iptv.gaoops.top/dianxin/live.m3u
+```
+
+📱 **移动**
+
+```text
+https://iptv.gaoops.top/yidong/live.m3u
+```
+
+🌈 **全部（不确定运营商就用它）**
+
+```text
+https://iptv.gaoops.top/live.m3u
+```
+
+支持 M3U 的播放器均可使用：**TVBox · 影视仓 · Kodi · VLC · PotPlayer · IINA**
+
+## 👀 效果预览
+
+> 下面是 `worker.js` 自带说明页的真实截图，部署完就是这个样子。
+
+<div align="center">
+
+| ☀️ 浅色模式 | 🌙 深色模式 | 📱 手机端 |
+|:-:|:-:|:-:|
+| <img src="doc/manual-light.png" alt="浅色模式" width="340"> | <img src="doc/manual-dark.png" alt="深色模式" width="340"> | <img src="doc/manual-mobile.png" alt="手机端" width="160"> |
+
+| 📡 频道列表 | 🎬 播放效果 |
+|:-:|:-:|
+| <img src="doc/channels.svg" alt="频道列表" width="420"> | <img src="doc/playing.svg" alt="播放效果" width="420"> |
+
+</div>
+
+## 🆚 和直接用一个 m3u 链接有什么不同？
+
+| 场景 | 😐 只给一个 m3u | 😎 IPTV-ISP |
 |---|---|---|
-| ☁️ | **零服务器成本** | 运行在 Cloudflare Workers 上，无需购买 VPS，免费额度足够个人使用 |
-| ⚡ | **全球边缘加速** | 内容由 Cloudflare 边缘节点缓存，访问速度快、稳定性高 |
-| 🔄 | **1 分钟缓存** | 兼顾实时性与性能，上游更新后最多 1 分钟即可生效 |
-| 🧭 | **多路径订阅** | 电信、移动、全部，三个独立地址，按需选择 |
-| 📖 | **内置使用说明书** | 访问根路径即可看到 emoji 风格的说明页，支持一键复制、深色模式、手机适配 |
-| 🙈 | **隐藏上游地址** | 源地址不以明文出现在代码中，用户只能看到你自己的域名 |
-| 🌐 | **跨域友好** | 已开启 CORS，网页端播放器也能直接使用 |
-| 🪶 | **单文件部署** | 整个项目只有一个 `worker.js`，复制粘贴即可上线 |
+| 家人问怎么用 | 截图、打字、远程指导 | 发一个网址，页面自己会教 |
+| 上游地址换了 | 每台设备重新输入 | 改一处配置，订阅地址不变 |
+| 电信 / 移动 | 混在一个链接里 | 各走各的入口 |
+| 想自己掌控 | 依赖别人的链接 | 部署在自己账号下 |
 
----
+## 📺 频道一览
 
-## 🗺️ 路径一览
+<sub>按 2026-12-22 的电信主列表统计，频道会随列表更新变化。</sub>
 
-| 路径 | 说明 |
-|---|---|
-| `/` | 📖 使用说明书 |
-| `/ct.m3u` | 📡 电信直播源 |
-| `/cm.m3u` | 📱 移动直播源 |
-| `/all.m3u` | 🌈 全部直播源 |
+| 分类 | 频道数 | 内容 |
+|---|:-:|---|
+| 📺 央视 | 28 | CCTV 系列 |
+| 📡 卫视 | 33 | 各省级卫视 |
+| 🏘️ 地方台 | 140+ | 25 个省市区：浙江 29、江苏 17、四川 15、广东 11、河南 9 …… |
+| 🌏 更多 | 60+ | 国际、港澳台、体育、音乐、少儿动画等 |
 
-> 其他路径一律返回 `404 Not Found`。
+✅ 按 emoji 分组　✅ 带台标地址　✅ 内置 EPG 节目单地址
 
----
+## ☁️ 不想用别人的？自己部署一个
 
-## 🚀 部署方式
+全程在网页上点鼠标，**不用敲任何命令**，也不用买服务器。
 
-### 方式一：控制台粘贴部署（🌟 最简单，推荐新手）
+### 第 1 步：注册 Cloudflare
 
-1. 🔑 登录 [Cloudflare 控制台](https://dash.cloudflare.com/)
-2. 📂 左侧菜单进入 **Workers & Pages** → 点击 **Create**（创建）
-3. 🆕 选择 **Create Worker**，随意取个名字，点击 **Deploy**
-4. ✏️ 部署完成后点击 **Edit code**（编辑代码）
-5. 📋 删除默认代码，把本项目的 `worker.js` 全部内容粘贴进去
-6. 💾 点击右上角 **Deploy**（部署）
-7. 🎉 打开 `https://你的worker名.你的子域.workers.dev/` 即可看到说明书
+打开 [Cloudflare 控制台](https://dash.cloudflare.com/)，用邮箱注册并完成邮箱验证。免费套餐即可。
 
----
+### 第 2 步：创建 Worker
 
-### 方式二：Wrangler 命令行部署（💻 适合开发者）
+1. 左侧菜单找到 **Workers & Pages**（有时归在 **Compute** 分组下）
+2. 点击 **Create** / **Create application**
+3. 选择 **Start with Hello World** 或 **Create Worker**
+4. 给它起个名字，例如 `my-tv`（会出现在网址里）
+5. 点击 **Deploy**
 
-**1️⃣ 安装环境**
+> 首次使用时，可能会让你先设置一个 `workers.dev` 子域名，按提示填写即可。
 
-```bash
-npm install -g wrangler
-wrangler login
+### 第 3 步：粘贴代码
+
+1. 打开本仓库的 [`worker.js`](worker.js)，点右上角的 **复制** 图标（Copy raw file）
+2. 回到 Cloudflare，点击 **Edit code**
+3. 在左侧代码框里全选（`Ctrl + A` / `⌘ + A`），删除
+4. 粘贴刚才复制的代码
+
+### 第 4 步：换成你自己的列表
+
+在代码里搜索 `ROUTES_B64`，把引号里的内容换成你的 m3u 网址，**直接填网址就行**：
+
+```js
+const ROUTES_B64 = {
+  "/ct.m3u":  "https://example.com/电信.m3u",
+  "/cm.m3u":  "https://example.com/移动.m3u",
+  "/all.m3u": "https://example.com/全部.m3u",
+};
 ```
 
-**2️⃣ 创建项目目录并放入文件**
+> 只想搭一个自己的入口、继续用本项目列表的话，这一步可以跳过。
 
-```
-live-proxy-worker/
-├── worker.js
-└── wrangler.toml
-```
+### 第 5 步：发布
 
-**3️⃣ 编写 `wrangler.toml`**
+点击右上角 **Deploy**，等几秒钟。
 
-```toml
-name = "live-proxy"
-main = "worker.js"
-compatibility_date = "2024-01-01"
-```
+### 第 6 步：打开你的页面
 
-**4️⃣ 一键部署**
+访问 `https://my-tv.你的子域.workers.dev/`，看到说明书页面就成功了 🎉 在页面上点 **复制**，粘贴到播放器。
 
-```bash
-wrangler deploy
-```
+### 第 7 步：绑定自己的域名（建议）
 
-看到输出的 `https://live-proxy.xxx.workers.dev` 就说明成功啦 🎊
+`workers.dev` 在中国大陆经常打不开，有自己的域名建议绑定：
 
----
+1. 先把域名添加到 Cloudflare 账号，并按提示修改域名服务器（NS）
+2. 进入你的 Worker → **Settings** → **Domains & Routes**
+3. 点击 **Add** → **Custom Domain**
+4. 填入 `tv.你的域名.com` → 确认
+5. 等证书生效后访问 `https://tv.你的域名.com/`
 
-### 方式三：GitHub 自动部署（🤖 适合长期维护）
-
-1. 📤 把 `worker.js` 和 `wrangler.toml` 推送到你的 GitHub 仓库
-2. ☁️ Cloudflare 控制台 → **Workers & Pages** → **Create** → **Import a repository**
-3. 🔗 授权并选择你的仓库
-4. ✅ 之后每次 `git push`，Cloudflare 都会自动重新部署
-
----
-
-## 🌍 绑定自定义域名（可选）
-
-用自己的域名，链接更短更好记 ✨
-
-1. 🌐 确保域名已托管在 Cloudflare
-2. ⚙️ 进入你的 Worker → **Settings** → **Domains & Routes**
-3. ➕ 点击 **Add** → **Custom Domain**
-4. ⌨️ 输入如 `tv.example.com`，保存即可
-
-绑定后订阅地址变为：
-
-```
-https://tv.example.com/ct.m3u
-https://tv.example.com/cm.m3u
-https://tv.example.com/all.m3u
-```
-
----
-
-## 📲 如何使用
-
-1. 📋 打开 Worker 根路径，复制对应运营商的订阅地址
-2. 📺 在播放器中添加 M3U 订阅
-3. 🔄 刷新频道列表，开始观看
-
-✅ 兼容：**TVBox、Kodi、VLC、PotPlayer、IINA** 等所有支持 M3U 的播放器。
-
----
-
-## ⚙️ 自定义配置
-
-打开 `worker.js`，可修改以下内容：
-
-| 想改什么 | 怎么改 |
-|---|---|
-| ⏱️ 缓存时间 | 修改 `CACHE_TTL`，单位为秒（默认 `60`） |
-| 🔗 上游地址 | 修改 `ROUTES_B64` 中对应路径的 Base64 字符串 |
-| ➕ 新增路径 | 在 `ROUTES_B64` 里添加一项，如 `"/xx.m3u": "Base64地址"` |
-
-🔧 **生成 Base64 地址：**
-
-```bash
-echo -n "https://example.com/list.m3u" | base64 -w0
-```
-
----
+<sub>Cloudflare 的菜单文字可能随版本调整，找意思相近的按钮即可。</sub>
 
 ## ❓ 常见问题
 
-<details>
-<summary>🤔 打开链接显示 Not Found？</summary>
+<details><summary>🤔 有些频道打不开？</summary><br>直播源可能暂时失效或与你的网络不兼容，换同名的另一条线路试试。</details>
 
-检查路径是否拼写正确，只有 `/`、`/ct.m3u`、`/cm.m3u`、`/all.m3u` 可用。
+<details><summary>🤔 改了代码没生效？</summary><br>确认点过右上角 Deploy。列表内容另有几分钟缓存。</details>
 
-</details>
-
-<details>
-<summary>🤔 修改了上游内容，为什么没有马上生效？</summary>
-
-内容缓存 1 分钟，请稍等片刻后再刷新。
-
-</details>
-
-<details>
-<summary>🤔 提示 502 Bad Gateway？</summary>
-
-说明 Worker 访问上游失败，可能是上游地址失效或网络暂时异常，请检查上游链接是否能正常打开。
-
-</details>
-
-<details>
-<summary>🤔 安全吗？</summary>
-
-另外，m3u 文件里的直播源地址，拿到订阅链接的人都能看到。
-
-</details>
-
-<details>
-<summary>🤔 免费额度够用吗？</summary>
-
-Cloudflare Workers 免费版每天有固定的请求次数额度，个人和小范围分享一般足够，具体额度请以 Cloudflare 官方说明为准。
-
-</details>
+<details><summary>🤔 打开是 Not Found 或 502？</summary><br>Not Found：检查路径拼写。502：填写的列表网址打不开。</details>
 
 ---
 
-## ⚠️ 免责声明
+<a id="en"></a>
 
-- 📚 本项目仅供个人学习与技术交流使用
-- 🚫 请勿用于任何商业用途
-- 📺 本项目仅做请求转发，不存储、不制作任何直播内容
-- ⚖️ 使用者需自行遵守所在地区的法律法规
+# 🇬🇧 English
+
+> [!IMPORTANT]
+> ## 📶 Pick the line for your ISP
+> **Separate subscription URLs for China Telecom and China Mobile.**
+>
+> 🔁 Buffering? Many channels have more than one source, so switch in your player.
+
+## 🌟 Highlights
+
+<div align="center">
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><h3>🧭<br>Per-ISP routes</h3><p>Separate URLs for<br>Telecom, Mobile and All</p></td>
+<td width="33%" align="center" valign="top"><h3>📖<br>Built-in guide page</h3><p>Your domain explains itself<br>with one-click copy<br>(Chinese UI)</p></td>
+<td width="33%" align="center" valign="top"><h3>🪶<br>Single file</h3><p>One worker.js<br>No server, no database</p></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><h3>🔁<br>Multiple sources</h3><p>270+ channels<br>500+ stream sources</p></td>
+<td width="33%" align="center" valign="top"><h3>🔀<br>Browser-only setup</h3><p>Deploy from the<br>Cloudflare dashboard</p></td>
+<td width="33%" align="center" valign="top"><h3>🏷️<br>Stable URLs</h3><p>Change the upstream,<br>keep the same link</p></td>
+</tr>
+</table>
+
+</div>
+
+## 📺 What's inside
+
+| Category | Channels |
+|---|:-:|
+| 📺 CCTV | 28 |
+| 📡 Satellite TV | 33 |
+| 🏘️ Local (25 regions) | 140+ |
+| 🌏 International, HK/Macau/Taiwan, sports, music, kids and more | 60+ |
+
+<sub>Counted from the Telecom list on 2026-12-22. Includes logo URLs and an EPG address.</sub>
+
+## ⚡ Just use it
+
+| ISP | Subscription URL |
+|---|---|
+| 📡 China Telecom | `https://iptv.gaoops.top/dianxin/live.m3u` |
+| 📱 China Mobile | `https://iptv.gaoops.top/yidong/live.m3u` |
+| 🌈 All | `https://iptv.gaoops.top/live.m3u` |
+
+## ☁️ Or deploy your own (browser only)
+
+1. Sign up at [Cloudflare](https://dash.cloudflare.com/)
+2. **Workers & Pages** → **Create** → Hello World / Create Worker → name it → **Deploy**
+3. **Edit code** → delete everything → paste [`worker.js`](worker.js)
+4. Replace the values in `ROUTES_B64` with your own m3u URLs (plain URLs work)
+5. **Deploy**, then open `https://<name>.<subdomain>.workers.dev/`
+6. Optional: **Settings** → **Domains & Routes** → **Add** → **Custom Domain**
+
+---
+
+## 🙏 致谢 Credits
+
+[Guovin/iptv-api](https://github.com/Guovin/iptv-api) · [qist/tvbox](https://github.com/qist/tvbox) · 饭太硬
+
+## ⚠️ 免责声明 Disclaimer
+
+- 📚 本项目仅供个人学习与技术交流使用 / For personal learning and technical exchange only
+- 🚫 请勿用于任何商业用途 / No commercial use
+- 📺 本项目仅做请求转发，不存储、不制作任何直播内容 / Forwards requests only; stores and produces no live content
+- ⚖️ 使用者需自行遵守所在地区的法律法规 / Users must comply with local laws
 
 ---
 
 <div align="center">
 
-### 💖 如果觉得有用，欢迎点个 ⭐ Star 支持一下
+## ⭐ Star History
 
-Made with ❤️ and ☁️ Cloudflare Workers
+[![Star History Chart](https://api.star-history.com/svg?repos=mrgaoshuiquan/IPTV-ISP&type=Date)](https://star-history.com/#mrgaoshuiquan/IPTV-ISP&Date)
+
+**如果帮到了你，请点一个 ⭐ · If it helps, please leave a ⭐**
 
 </div>
