@@ -105,7 +105,7 @@ https://iptv.gaoops.top/live.m3u
 |---|---|---|
 | 🐳 **Docker Compose（推荐）** | NAS、服务器、常开的电脑 | 容器自动抓取、测速、生成 |
 | 📦 Docker | 同上，只想用一条命令 | 同上 |
-| ☁️ Cloudflare Worker | 没有设备，也不想敲命令 | 网页上点鼠标,不用敲任何命令，也不用任何硬件设备 |
+| ☁️ Cloudflare Worker | 没有设备，也不想敲命令 | 网页上点鼠标,不用敲命令，不用硬件设备 |
 
 > [!NOTE]
 > Docker 版生成的是自己的列表，不提供上面的电信 / 移动分线地址。镜像支持 amd64、arm64、arm/v7。
