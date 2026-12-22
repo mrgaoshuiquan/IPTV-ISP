@@ -137,7 +137,7 @@ docker compose up -d
 3. 首次启动需要等列表生成完成（可用 `docker compose logs -f` 查看进度），然后在播放器里添加：
 
 ```text
-http://192.168.1.10:8082/m3u
+http://192.168.1.10:8082/ipv4/m3u
 ```
 
 更新到最新镜像：
@@ -156,7 +156,7 @@ docker run -d --name gaoops-iptv --restart unless-stopped \
   ghcr.io/mrgaoshuiquan/gaoops-iptv:latest
 ```
 
-订阅地址同样是 `http://你的设备IP:8082/m3u`。
+订阅地址同样是 `http://你的设备IP:8082/ipv4/m3u`。
 
 ### ☁️ 方式三：Cloudflare Worker
 
