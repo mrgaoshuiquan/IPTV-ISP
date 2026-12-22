@@ -135,14 +135,6 @@ https://iptv.gaoops.top/live.m3u
 
 在代码里搜索 `ROUTES_B64`，把引号里的内容换成你的 m3u 网址，**直接填网址就行**：
 
-```js
-const ROUTES_B64 = {
-  "/ct.m3u":  "https://example.com/电信.m3u",
-  "/cm.m3u":  "https://example.com/移动.m3u",
-  "/all.m3u": "https://example.com/全部.m3u",
-};
-```
-
 > 只想搭一个自己的入口、继续用本项目列表的话，这一步可以跳过。
 
 ### 第 5 步：发布
