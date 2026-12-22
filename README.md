@@ -221,7 +221,7 @@ https://iptv.gaoops.top/live.m3u
 
 ## 🙏 致谢 Credits
 
-[Guovin/iptv-api](https://github.com/Guovin/iptv-api) · [qist/tvbox](https://github.com/qist/tvbox) · 饭太硬
+[Guovin/iptv-api](https://github.com/Guovin/iptv-api)
 
 ## ⚠️ 免责声明 Disclaimer
 
