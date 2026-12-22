@@ -99,15 +99,74 @@ https://iptv.gaoops.top/live.m3u
 
 ✅ 按 emoji 分组　✅ 带台标地址　✅ 内置 EPG 节目单地址
 
-## ☁️ 不想用别人的？自己部署一个
+## 🚀 不想用别人的？自己部署一个
+
+| 方式 | 适合 | 订阅列表来源 |
+|---|---|---|
+| 🐳 **Docker Compose（推荐）** | NAS、服务器、常开的电脑 | 容器自动抓取、测速、生成 |
+| 📦 Docker | 同上，只想用一条命令 | 同上 |
+| ☁️ Cloudflare Worker | 没有设备，也不想敲命令 | 转发现成的 m3u 列表 |
+
+> [!NOTE]
+> Docker 版生成的是自己的列表，不提供上面的电信 / 移动分线地址。镜像支持 amd64、arm64、arm/v7。
+
+### 🐳 方式一：Docker Compose（推荐）
+
+1. 新建一个文件夹，在里面创建 `docker-compose.yml`：
+
+```yaml
+services:
+  gaoops-iptv:
+    image: ghcr.io/mrgaoshuiquan/gaoops-iptv:latest
+    container_name: gaoops-iptv
+    restart: unless-stopped
+    ports:
+      - "8082:8080"   # 左边的端口可改，右边 8080 不要改
+    volumes:
+      - ./output:/iptv-api/output   # 保存生成结果
+    environment:
+      PUBLIC_URL: "http://192.168.1.10:8082"   # 改成你设备的 IP，端口与上面一致
+```
+
+2. 在该文件夹里启动：
+
+```bash
+docker compose up -d
+```
+
+3. 首次启动需要等列表生成完成（可用 `docker compose logs -f` 查看进度），然后在播放器里添加：
+
+```text
+http://192.168.1.10:8082/m3u
+```
+
+更新到最新镜像：
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+### 📦 方式二：Docker
+
+```bash
+docker run -d --name gaoops-iptv --restart unless-stopped \
+  -p 8082:8080 \
+  -v "$(pwd)/output:/iptv-api/output" \
+  -e PUBLIC_URL="http://192.168.1.10:8082" \
+  ghcr.io/mrgaoshuiquan/gaoops-iptv:latest
+```
+
+订阅地址同样是 `http://你的设备IP:8082/m3u`。
+
+### ☁️ 方式三：Cloudflare Worker
 
 全程在网页上点鼠标，**不用敲任何命令**，也不用买服务器。
 
-### 第 1 步：注册 Cloudflare
+#### 第 1 步：注册 Cloudflare
 
 打开 [Cloudflare 控制台](https://dash.cloudflare.com/)，用邮箱注册并完成邮箱验证。免费套餐即可。
 
-### 第 2 步：创建 Worker
+#### 第 2 步：创建 Worker
 
 1. 左侧菜单找到 **Workers & Pages**（有时归在 **Compute** 分组下）
 2. 点击 **Create** / **Create application**
@@ -117,28 +176,28 @@ https://iptv.gaoops.top/live.m3u
 
 > 首次使用时，可能会让你先设置一个 `workers.dev` 子域名，按提示填写即可。
 
-### 第 3 步：粘贴代码
+#### 第 3 步：粘贴代码
 
 1. 打开本仓库的 [`worker.js`](worker.js)，点右上角的 **复制** 图标（Copy raw file）
 2. 回到 Cloudflare，点击 **Edit code**
 3. 在左侧代码框里全选（`Ctrl + A` / `⌘ + A`），删除
 4. 粘贴刚才复制的代码
 
-### 第 4 步：换成你自己的列表
+#### 第 4 步：换成你自己的列表
 
 在代码里搜索 `ROUTES_B64`，把引号里的内容换成你的 m3u 网址，**直接填网址就行**：
 
 > 只想搭一个自己的入口、继续用本项目列表的话，这一步可以跳过。
 
-### 第 5 步：发布
+#### 第 5 步：发布
 
 点击右上角 **Deploy**，等几秒钟。
 
-### 第 6 步：打开你的页面
+#### 第 6 步：打开你的页面
 
 访问 `https://my-tv.你的子域.workers.dev/`，看到说明书页面就成功了 🎉 在页面上点 **复制**，粘贴到播放器。
 
-### 第 7 步：绑定自己的域名（建议）
+#### 第 7 步：绑定自己的域名（建议）
 
 `workers.dev` 在中国大陆经常打不开，有自己的域名建议绑定：
 
@@ -208,7 +267,49 @@ https://iptv.gaoops.top/live.m3u
 | 📱 China Mobile | `https://iptv.gaoops.top/yidong/live.m3u` |
 | 🌈 All | `https://iptv.gaoops.top/live.m3u` |
 
-## ☁️ Or deploy your own (browser only)
+## 🚀 Or deploy your own
+
+The Docker image builds its own playlist (fetch, speed-test, generate). It does not serve the per-ISP URLs above. Platforms: amd64, arm64, arm/v7.
+
+### 🐳 Option 1: Docker Compose (recommended)
+
+Save as `docker-compose.yml`:
+
+```yaml
+services:
+  gaoops-iptv:
+    image: ghcr.io/mrgaoshuiquan/gaoops-iptv:latest
+    container_name: gaoops-iptv
+    restart: unless-stopped
+    ports:
+      - "8082:8080"   # change the left port only
+    volumes:
+      - ./output:/iptv-api/output   # generated results
+    environment:
+      PUBLIC_URL: "http://192.168.1.10:8082"   # your device IP and the same port
+```
+
+```bash
+docker compose up -d
+```
+
+Wait for the first update to finish (`docker compose logs -f`), then add `http://192.168.1.10:8082/m3u` to your player.
+
+To upgrade: `docker compose pull && docker compose up -d`
+
+### 📦 Option 2: Docker
+
+```bash
+docker run -d --name gaoops-iptv --restart unless-stopped \
+  -p 8082:8080 \
+  -v "$(pwd)/output:/iptv-api/output" \
+  -e PUBLIC_URL="http://192.168.1.10:8082" \
+  ghcr.io/mrgaoshuiquan/gaoops-iptv:latest
+```
+
+Subscription URL: `http://<device-ip>:8082/m3u`
+
+### ☁️ Option 3: Cloudflare Worker (browser only)
 
 1. Sign up at [Cloudflare](https://dash.cloudflare.com/)
 2. **Workers & Pages** → **Create** → Hello World / Create Worker → name it → **Deploy**
