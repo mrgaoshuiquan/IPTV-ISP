@@ -70,13 +70,6 @@ https://iptv.gaoops.top/live.m3u
 
 ## 👀 效果预览
 
-> 下面是 `worker.js` 自带说明页的真实截图，部署完就是这个样子。
-
-<div align="center">
-
-| ☀️ 浅色模式 | 🌙 深色模式 | 📱 手机端 |
-|:-:|:-:|:-:|
-| <img src="doc/manual-light.png" alt="浅色模式" width="340"> | <img src="doc/manual-dark.png" alt="深色模式" width="340"> | <img src="doc/manual-mobile.png" alt="手机端" width="160"> |
 
 | 📡 频道列表 | 🎬 播放效果 |
 |:-:|:-:|
