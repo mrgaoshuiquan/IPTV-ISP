@@ -73,7 +73,7 @@ https://iptv.gaoops.top/live.m3u
 
 | 📡 频道列表 | 🎬 播放效果 |
 |:-:|:-:|
-| <img src="doc/channels.svg" alt="频道列表" width="420"> | <img src="doc/playing.svg" alt="播放效果" width="420"> |
+| <img src="doc/channels.png" alt="频道列表" width="420"> | <img src="doc/playing.png" alt="播放效果" width="420"> |
 
 </div>
 
