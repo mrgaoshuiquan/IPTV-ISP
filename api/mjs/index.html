@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="IPTV 直播订阅服务，支持中国电信、中国移动、中国联通及三网通用线路，提供 EPG 电子节目单。">
+    <title>IPTV 订阅中心</title>
+    <style>
+        :root {
+            --bg: #101522;
+            --card: #1a2232;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --red: #ef4444;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont,
+                "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .container {
+            width: min(900px, 92%);
+            margin: auto;
+        }
+
+        header {
+            padding: 35px 0 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background: var(--red);
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero {
+            padding: 38px 0 25px;
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 5vw, 36px);
+            margin: 0 0 10px;
+        }
+
+        .hero h2 span { color: var(--red); }
+
+        .hero p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 25px 0 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(239,68,68,.5);
+        }
+
+        .operator-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 4px 0 15px;
+        }
+
+        .url {
+            font-size: 11px;
+            color: #cbd5e1;
+            background: rgba(0,0,0,.22);
+            padding: 9px;
+            border-radius: 7px;
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            border: 0;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+            text-align: center;
+            background: var(--red);
+            color: white;
+        }
+
+        .btn:hover { background: #dc2626; }
+
+        .btn.secondary {
+            background: #29364b;
+            color: #e2e8f0;
+        }
+
+        .btn.secondary:hover { background: #35445d; }
+
+        .service {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .service .card { padding: 18px; }
+
+        .service h3 { margin-bottom: 8px; }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            color: #fca5a5;
+            background: rgba(239,68,68,.12);
+            padding: 3px 9px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .steps {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            margin: 13px 0;
+            font-size: 13px;
+        }
+
+        .number {
+            flex-shrink: 0;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(239,68,68,.15);
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .notice {
+            color: var(--muted);
+            font-size: 12px;
+            background: rgba(255,255,255,.035);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            padding: 35px 0;
+        }
+
+        @media (max-width: 650px) {
+            .grid { grid-template-columns: 1fr; }
+            .service { grid-template-columns: 1fr; }
+            .hero { padding-top: 30px; }
+            .card { padding: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container brand">
+        <div class="logo">📺</div>
+        <div>
+            <h1>IPTV 订阅中心</h1>
+            <p>GAOOPS · LIVE TV SERVICE</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>畅享高清直播<span>·</span> 即刻开启</h2>
+        <p>提供三大运营商专线及三网通用直播订阅，支持 EPG 电子节目单。</p>
+    </section>
+
+    <h3 class="section-title">📡 直播订阅</h3>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="operator-icon">🔴</div>
+            <h3>中国电信</h3>
+            <p>Telecom · 电信专线</p>
+            <div class="url">https://iptv.gaoops.top/dianxin/live.m3u</div>
+            <button class="btn" onclick="copyUrl('/dianxin/live.m3u')">复制订阅地址</button>
+        </div>
+
+        <div class="card">
+            <div class="operator-icon">🔵</div>
+            <h3>中国移动</h3>
+            <p>CMCC · 移动专线</p>
+            <div class="url">https://iptv.gaoops.top/yidong/live.m3u</div>
+            <button class="btn" onclick="copyUrl('/yidong/live.m3u')">复制订阅地址</button>
+        </div>
+
+        <div class="card">
+            <div class="operator-icon">🟢</div>
+            <h3>中国联通</h3>
+            <p>Unicom · 联通专线</p>
+            <div class="url">https://iptv.gaoops.top/liantong/live.m3u</div>
+            <button class="btn" onclick="copyUrl('/liantong/live.m3u')">复制订阅地址</button>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">🌐 通用直播线路</h3>
+
+    <div class="service">
+
+        <div class="card">
+            <span class="tag">通用订阅</span>
+            <h3>三网通用</h3>
+            <p>适用于电信、移动、联通网络</p>
+            <div class="url">https://iptv.gaoops.top/sanwang/live.m3u</div>
+            <button class="btn" onclick="copyUrl('/sanwang/live.m3u')">复制订阅地址</button>
+        </div>
+
+        <div class="card">
+            <span class="tag">通用订阅</span>
+            <h3>默认直播</h3>
+            <p>通用直播订阅入口</p>
+            <div class="url">https://iptv.gaoops.top/live.m3u</div>
+            <button class="btn" onclick="copyUrl('/live.m3u')">复制订阅地址</button>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">📅 EPG 电子节目单</h3>
+
+    <div class="card">
+        <span class="tag">节目单数据</span>
+        <h3>EPG 节目单</h3>
+        <p>为电视直播软件提供频道节目预告数据</p>
+        <div class="url">https://iptv.gaoops.top/epg/epg.gz</div>
+        <button class="btn secondary" onclick="copyUrl('/epg/epg.gz')">复制 EPG 地址</button>
+    </div>
+
+    <h3 class="section-title">📖 使用教程</h3>
+
+    <div class="steps">
+        <div class="step">
+            <span class="number">1</span>
+            <div><strong>选择线路</strong><br>根据自己的宽带运营商，选择对应的直播订阅地址。</div>
+        </div>
+        <div class="step">
+            <span class="number">2</span>
+            <div><strong>复制订阅</strong><br>点击对应的复制按钮，获取 M3U 直播订阅链接。</div>
+        </div>
+        <div class="step">
+            <span class="number">3</span>
+            <div><strong>添加到播放器</strong><br>打开 TVBox、影视仓、FongMi TV 等支持 M3U 的播放器，添加直播订阅。</div>
+        </div>
+        <div class="step">
+            <span class="number">4</span>
+            <div><strong>配置 EPG</strong><br>在播放器的 EPG 设置中填写上方 EPG 地址，即可获取节目单。</div>
+        </div>
+    </div>
+
+    <div class="notice">
+        💡 温馨提示：建议优先选择与自己宽带运营商对应的专线。
+        如果无法播放，可尝试切换其他线路。实际播放效果取决于网络环境和直播源状态。
+    </div>
+
+</main>
+
+<footer>
+    <div>📺 IPTV SUBSCRIPTION CENTER</div>
+    <div>Powered by GAOOPS · 让看电视更简单</div>
+</footer>
+
+<script>
+    function copyUrl(path) {
+        const url = location.origin + path;
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('复制成功！\n' + url);
+            }).catch(() => fallbackCopy(url));
+        } else {
+            fallbackCopy(url);
+        }
+    }
+
+    function fallbackCopy(url) {
+        const input = document.createElement('textarea');
+        input.value = url;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+
+        try {
+            document.execCommand('copy');
+            alert('复制成功！\n' + url);
+        } catch (e) {
+            prompt('请手动复制以下地址：', url);
+        }
+
+        input.remove();
+    }
+</script>
+
+</body>
+</html>
