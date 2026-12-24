@@ -5,6 +5,7 @@
     { "source":"/liantong/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/Unicom.m3u" },
     { "source":"/sanwang/live.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/result.m3u" },
     { "source":"/live.m3u", "destination": "https://mrgaoshuiquan.github.io/iptv-api/result.m3u" },  
-    { "source":"/epg/epg.gz", "destination": "/api/epg" }  
+    { "source":"/epg/epg.gz", "destination": "/api/epg" },  
+    { "source":"/test/epg.gz", "destination": "/api/epg" }  
   ]
 }
