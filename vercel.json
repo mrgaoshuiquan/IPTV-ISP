@@ -6,7 +6,7 @@
     { "source":"/sanwang/live.m3u", "destination": "/api/mjs/live-epg" },
     { "source":"/live.m3u", "destination": "/api/mjs/live-epg" },  
     { "source":"/epg/epg.gz", "destination": "/api/mjs/epg" },  
-    { "source":"/", "destination": "/api/mjs/index" },
+    { "source":"/", "destination": "/api/mjs/index.html" },
     { "source":"/test/epg.gz", "destination": "/api/mjs/epg" }  
   ]
 }
