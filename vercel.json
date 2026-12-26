@@ -3,6 +3,7 @@
     { "source":"/dianxin/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/Telecom.m3u" },    
     { "source":"/yidong/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/CMCC.m3u" },
     { "source":"/liantong/live.m3u", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/IPTV-ISP/main/api/Unicom.m3u" },
+    { "source":"/jhkx.json", "destination": "https://raw.githubusercontent.com/mrgaoshuiquan/tvbox-config/refs/heads/main/jhkx-full.json" },
     { "source":"/sanwang/live.m3u", "destination": "/api/mjs/live-epg" },
     { "source":"/live.m3u", "destination": "/api/mjs/live-epg" },  
     { "source":"/epg/epg.gz", "destination": "/api/mjs/epg" },      
